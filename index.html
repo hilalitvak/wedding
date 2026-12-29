@@ -107,6 +107,7 @@ html[lang="he"] .code .label{letter-spacing:.03em}
 .code .val{font:700 28px "Assistant",sans-serif;letter-spacing:.12em;color:var(--blue-d);margin:4px 0 10px;direction:ltr}
 .code .copy{font:600 14px "Assistant",sans-serif;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:7px 16px;cursor:pointer;color:var(--ink)}
 .small{font-size:14px;color:var(--soft);text-align:center;margin:8px 0 0}
+.tip{font-size:15px;line-height:1.5;background:#f4f8fb;border-radius:12px;padding:10px 14px;margin:12px 0 0;text-align:start}
 a.link{display:block;text-align:center;margin-top:14px;color:var(--blue);font-weight:700}
 .hidden{display:none!important}
 .err{color:#A3412E;font-size:14px;margin-top:8px;min-height:1em}
@@ -326,7 +327,7 @@ a.link{display:block;text-align:center;margin-top:14px;color:var(--blue);font-we
           <div class="val" id="codeVal">H&amp;GWEDD</div>
           <button type="button" class="copy" id="copyBtn" data-t="copy"></button>
         </div>
-        <p class="small" data-t="code_note"></p>
+        <p class="tip" data-t="villa_tip"></p>
         <a class="link" href="https://minthisresort.reserve-online.net/" target="_blank" rel="noopener" data-t="book_link"></a>
       </div>
       <div class="err" id="stayErr"></div>
@@ -380,11 +381,12 @@ var T = {
     white_title:"You're not invited.", white_lead:"Only the bride wears white 😉 Just kidding… but really, pick something else.",
     white_btn:"OK fine, I'll choose again",
     q_song:"Which song will get you on the dance floor?", song_lead:"Optional. Gil is building the playlist 🎧",
-    q_stay:"Planning to stay at Minthis?", stay_yes:"Yes, I'll book myself", stay_villa:"I'm in a villa with friends", stay_villa_sub:"Hila & Gil are coordinating it", stay_no:"No, staying elsewhere", stay_maybe:"Not sure yet",
+    q_stay:"Planning to stay at Minthis?", stay_yes:"Yes, I'll book myself", stay_villa:"I'm in a villa with friends", stay_villa_sub:"Booking together with friends", stay_no:"No, staying elsewhere", stay_maybe:"Not sure yet",
     need_stay:"Choose one so we can plan",
     code_label:"Your promo code", copy:"Copy code", copied:"Copied ✓",
     code_note:"10% off the best available rate, for stays between 25.08 and 05.09.2027, on the Minthis website only. Subject to availability, so book early.",
     book_link:"Book on the Minthis website →",
+    villa_tip:"Our tip: an Ezousa Suite with 2 bedrooms fits 4 people and is close to the Clubhouse and the spa. Breakfast can be added when you book. 10% off the best available rate, for stays between 25.08 and 05.09.2027, on the Minthis website only. Book early!",
     finish:"Done!", sending:"Sending…", send_fail:"Something went wrong. Check your connection and try again.",
     wa_join:"💬 Join our WhatsApp group", wa_note:"All the updates, the schedule and the little details, in one place.",
     done_title:"That's it, you're done!", done_hand:"Can't wait to see you at the wedding 💙",
@@ -414,11 +416,12 @@ var T = {
     white_title:"אתם לא מוזמנים.", white_lead:"רק הכלה בלבן 😉 סתם… אבל באמת, תבחרו משהו אחר.",
     white_btn:"טוב, אבחר שוב",
     q_song:"איזה שיר יוציא אותך לרחבה?", song_lead:"לא חובה. גיל בונה את הפלייליסט 🎧",
-    q_stay:"מתכננים לישון במינתיס?", stay_yes:"כן, אזמין בעצמי", stay_villa:"אני בווילה עם החברים", stay_villa_sub:"הילה וגיל מתאמים", stay_no:"לא, ישנים במקום אחר", stay_maybe:"עוד לא יודעים",
+    q_stay:"מתכננים לישון במינתיס?", stay_yes:"כן, אזמין בעצמי", stay_villa:"אני בווילה עם החברים", stay_villa_sub:"מזמינים יחד עם חברים", stay_no:"לא, ישנים במקום אחר", stay_maybe:"עוד לא יודעים",
     need_stay:"בחרו אפשרות כדי שנוכל לתכנן",
     code_label:"קוד ההנחה שלכם", copy:"העתקת הקוד", copied:"הועתק ✓",
     code_note:"10% הנחה על המחיר הטוב ביותר באתר, ללינה בין 25.08 ל-05.09.2027, רק באתר של מינתיס. בכפוף לזמינות, אז כדאי להזמין מוקדם.",
     book_link:"להזמנה באתר של מינתיס ←",
+    villa_tip:"ההמלצה שלנו: סוויטת Ezousa עם 2 חדרי שינה, מתאימה ל-4 אנשים וקרובה ל-Clubhouse ולספא. אפשר להוסיף ארוחת בוקר בזמן ההזמנה. 10% הנחה על המחיר הטוב ביותר באתר, ללינה בין 25.08 ל-05.09.2027, רק באתר של מינתיס. כדאי להזמין מוקדם!",
     finish:"סיימתי!", sending:"שולחים…", send_fail:"משהו השתבש. בדקו את החיבור ונסו שוב.",
     wa_join:"💬 הצטרפו לקבוצת הווטסאפ", wa_note:"כל העדכונים, הלו\"ז והפרטים הקטנים, במקום אחד.",
     done_title:"זהו, סיימתם!", done_hand:"מחכים לראות אתכם בחתונה 💙",
@@ -596,7 +599,7 @@ $("#whiteBack").addEventListener("click", function(){
 
 /* Stay → promo code */
 $all('input[name=stay]').forEach(function(r){
-  r.addEventListener("change", function(){ $("#codeBox").classList.toggle("hidden", r.value !== "yes" || !r.checked); $("#stayErr").textContent = ""; });
+  r.addEventListener("change", function(){ $("#codeBox").classList.toggle("hidden", (r.value !== "yes" && r.value !== "friends villa") || !r.checked); $("#stayErr").textContent = ""; });
 });
 $("#copyBtn").addEventListener("click", function(){
   var btn = this, code = "H&GWEDD";
